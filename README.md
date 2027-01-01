@@ -1,51 +1,53 @@
 # Intika Web
 
-Prototipo de una sexshop en línea, rosa e inclusiva, para personas mayores de 18 años. La tienda se organiza por lo que cada persona necesita y no por género.
+Prototype of an online sex shop, pink and inclusive, for people aged 18 and over. The store is organized by what each person needs, not by gender.
 
-**Verla en línea:** https://anidroid1184.github.io/intika-web/
+**See it online:** https://anidroid1184.github.io/intika-web/ (in Spanish)
 
-| Portada | Tienda |
+| Home | Store |
 | --- | --- |
-| ![Portada](capturas/portada.png) | ![Tienda](capturas/tienda.png) |
-| **Compra por necesidad** | **Guía de lubricantes** |
-| ![Necesidades](capturas/necesidades.png) | ![Guía](capturas/guia.png) |
-| **Envío discreto** | **Ficha de producto** |
-| ![Envío](capturas/envio.png) | ![Ficha](capturas/ficha.png) |
+| ![Home](capturas/portada.png) | ![Store](capturas/tienda.png) |
+| **Shop by need** | **Lubricant guide** |
+| ![Needs](capturas/necesidades.png) | ![Guide](capturas/guia.png) |
+| **Discreet shipping** | **Product page** |
+| ![Shipping](capturas/envio.png) | ![Product page](capturas/ficha.png) |
 
-## Qué incluye
+## What it includes
 
-- Aviso de edad al entrar y botón de salida rápida que tapa la tienda.
-- 21 productos de ejemplo con buscador, categorías, orden y ficha con materiales, ruido y uso seguro.
-- Filtros por necesidad: primera vez, afirmación de género, movilidad reducida en las manos, piel sensible, distancia, posparto y menopausia.
-- Test de tres preguntas para elegir.
-- Guía que dice qué lubricante va con cada material.
-- Envío discreto, con el nombre que la persona elija en la etiqueta.
-- Bolsa y pedido de prueba. No cobra ni envía nada.
+- An age notice on entry and a quick exit button that covers the store.
+- 21 sample products with search, categories, sorting and a page with materials, noise level and safe use.
+- Filters by need: first time, gender affirmation, reduced hand mobility, sensitive skin, long distance, postpartum and menopause.
+- A three-question quiz to help choose.
+- A guide that says which lubricant goes with each material.
+- Discreet shipping, with the name each person chooses on the label.
+- A bag and a test order. It does not charge or ship anything.
 
-## Cómo usarlo
+## How to run it
 
-No necesita instalación ni compilación. Clona el repositorio y sirve la carpeta:
+There is nothing to install or build. Clone the repository and serve the folder:
 
-    git clone https://github.com/anidroid1184/intika-web.git
-    cd intika-web
-    python3 -m http.server 8000
+```sh
+git clone https://github.com/anidroid1184/intika-web.git
+cd intika-web
+python3 -m http.server 8000
+```
 
-y entra a http://localhost:8000.
+Then open http://localhost:8000.
 
-## Archivos
+## Files
 
-- `datos.js`: productos, necesidades, test y reglas de lubricantes. Es lo que se edita para cambiar el catálogo.
-- `arte.js`: ilustraciones de los empaques.
-- `app.js`: funcionamiento de la tienda.
-- `estilo.css`: colores y diseño.
+- `datos.js`: products, needs, quiz and lubricant rules. This is the file to edit to change the catalog.
+- `arte.js`: illustrations of the packaging.
+- `app.js`: how the store works.
+- `estilo.css`: colors and design.
 
-## Publicar tu propia copia
+## Publish your own copy
 
-Haz un fork y, en Settings > Pages, elige la rama `main` y la carpeta raíz. Cada cambio en `main` actualiza el sitio.
+Fork the repository and, in **Settings > Pages**, choose the `main` branch and the root folder. Every change to `main` updates the site.
 
-## Planes a futuro
+## Roadmap
 
-- Seguir trabajando el diseño y probarlo con personas de distintas poblaciones.
-- Catálogo, fotos y precios reales, con las indicaciones de uso revisadas por un profesional de salud sexual.
-- Pagos, inventario y envíos con un servidor.
-- Verificación de edad y tratamiento de datos según la ley del país donde se venda.
+- Keep working on the design and test it with people from different communities.
+- A real catalog, photos and prices, with the usage instructions reviewed by a sexual health professional.
+- Payments, inventory and shipping with a server.
+- Age verification and data handling that follow the law of the country where it sells.
