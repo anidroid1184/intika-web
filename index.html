@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Intika Web</title>
+<meta name="description" content="Prototipo de tienda en línea de bienestar íntimo para mayores de 18 años, en rosa y vino. Se explora un catálogo ilustrado con empaques, se filtra por necesidad en vez de por género, se responde un test para elegir, se revisa qué lubricante va con cada material y se arma una bolsa con pedido de prueba. También: sexshop inclusivo, ecommerce, tienda para adultos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff8fbe">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<section id="edad" role="dialog" aria-modal="true" aria-labelledby="edad-t">
+  <div id="edad-pregunta">
+    <p class="marca">intika web</p>
+    <h1 id="edad-t">Esta tienda es solo para mayores de 18 años</h1>
+    <p>Vendemos productos de bienestar sexual para personas adultas. ¿Ya cumpliste 18?</p>
+    <div class="fila"><button class="btn" id="edad-si">Sí, tengo 18 o más</button><button class="btn hueco" id="edad-no">No, soy menor</button></div>
+  </div>
+  <div id="edad-fuera" hidden>
+    <p class="marca">intika web</p>
+    <h1>Por ahora no puedes entrar</h1>
+    <p>Esta tienda es solo para personas adultas. Si tienes preguntas sobre tu cuerpo o tu salud, una persona adulta de confianza o tu centro de salud pueden ayudarte.</p>
+    <button class="btn hueco" id="edad-error">Me equivoqué al responder</button>
+  </div>
+</section>
+
+<section id="tapadera" hidden>
+  <h1>Lista del mercado</h1>
+  <ul><li>Arroz</li><li>Tomates</li><li>Pan integral</li><li>Huevos</li><li>Jabón de platos</li><li>Bananos</li></ul>
+  <button id="volver">Volver</button>
+</section>
+
+<div id="sitio" inert>
+<header>
+  <a class="marca" href="#inicio">intika web</a>
+  <nav aria-label="Principal"><a href="#tienda">Tienda</a><a href="#para">Para ti</a><a href="#guia">Guía</a><a href="#envio">Envío discreto</a></nav>
+  <button class="btn hueco chico" id="salir">Salida rápida</button>
+  <button class="btn chico" id="abrir-bolsa">Bolsa <b id="cuenta">0</b></button>
+</header>
+
+<main>
+<section class="band rosa" id="inicio">
+  <div class="ancho portada">
+    <div>
+      <h1>Placer para todos los cuerpos</h1>
+      <p class="intro">Juguetes, lubricantes, protección y prendas de afirmación de género. Los ordenamos por lo que necesitas, sin secciones “para él” o “para ella”.</p>
+      <div class="fila"><a class="btn" href="#tienda">Ver la tienda</a><button class="btn hueco" id="abrir-test">Ayúdame a elegir</button></div>
+    </div>
+    <div id="bodegon" role="img" aria-label="Empaques de colores de la tienda sobre una tarima rosa"></div>
+  </div>
+</section>
+
+<section class="band" id="tienda">
+  <div class="ancho">
+    <div class="titulo"><h2>La tienda</h2>
+      <div class="buscar">
+        <input id="q" type="search" placeholder="Buscar productos" aria-label="Buscar productos">
+        <select id="orden" aria-label="Ordenar"><option value="">Destacados</option><option value="baja">Menor precio</option><option value="alta">Mayor precio</option><option value="ruido">Más silenciosos</option></select>
+      </div>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Categorías"></div>
+    <p id="estado" aria-live="polite"></p>
+    <div id="rejilla"></div>
+  </div>
+</section>
+
+<section class="band vino" id="para">
+  <div class="ancho">
+    <h2>¿Qué necesitas hoy?</h2>
+    <p class="intro">Toca una opción y la tienda te muestra solo lo que sirve.</p>
+    <div id="necesidades"></div>
+  </div>
+</section>
+
+<section class="band blanco" id="guia">
+  <div class="ancho dos">
+    <div>
+      <h2>¿Se pueden usar juntos?</h2>
+      <p class="intro">El lubricante equivocado puede romper un condón o dañar un juguete. Elige los dos y revisa.</p>
+      <fieldset><legend>Lubricante a base de</legend><div class="chips" id="g-lub"></div></fieldset>
+      <fieldset><legend>Con</legend><div class="chips" id="g-mat"></div></fieldset>
+    </div>
+    <div id="veredicto" aria-live="polite"></div>
+  </div>
+  <div class="ancho consejos">
+    <div><h3>Base ancha, siempre</h3><p>Para uso anal, solo juguetes con base más ancha que el cuerpo del juguete. Sin base pueden quedarse adentro.</p></div>
+    <div><h3>Un condón por juguete</h3><p>Si lo comparten, cambien el condón o lávenlo entre persona y persona, y al pasar de zona anal a vaginal.</p></div>
+    <div><h3>El dolor es una señal</h3><p>Para, usa más lubricante o déjalo para otro día. Si el dolor sigue o hay sangrado, consulta con un profesional de salud.</p></div>
+  </div>
+</section>
+
+<section class="band rosa" id="envio">
+  <div class="ancho dos">
+    <div>
+      <h2>Una caja que no dice nada</h2>
+      <p class="intro">Cartón liso, sin logo y con un remitente neutro. Tú decides qué nombre va en la etiqueta, y no tiene que ser el de tu documento.</p>
+      <label for="etq">Nombre en la etiqueta</label>
+      <input id="etq" maxlength="22" placeholder="Escribe un nombre" autocomplete="off">
+      <dl><div><dt>Remitente</dt><dd>IW Comercio</dd></div><div><dt>En tu extracto del banco</dt><dd>IW COMERCIO</dd></div><div><dt>Dónde recibes</dt><dd>En casa o en un punto de recogida</dd></div></dl>
+    </div>
+    <div id="caja"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band vino">
+  <div class="ancho pie">
+    <div><p class="marca">intika web</p><p>Bienestar íntimo para personas adultas. Solo mayores de 18 años.</p></div>
+    <nav aria-label="Pie"><a href="#tienda">Tienda</a><a href="#para">Para ti</a><a href="#guia">Guía de lubricantes</a><a href="#envio">Envío discreto</a></nav>
+    <p class="nota">Prototipo. Los productos, precios y condiciones son de ejemplo y ningún pedido se cobra ni se envía. La bolsa se guarda solo en este navegador.</p>
+  </div>
+</footer>
+</div>
+
+<dialog id="d-prod" aria-label="Detalle del producto"></dialog>
+
+<dialog id="d-test" aria-labelledby="test-t">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <h2 id="test-t">Ayúdame a elegir</h2>
+  <div id="test"></div>
+</dialog>
+
+<dialog id="d-bolsa" class="lado" aria-labelledby="bolsa-t">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <h2 id="bolsa-t">Tu bolsa</h2>
+  <div id="lineas"></div>
+  <form id="pedido" hidden>
+    <label for="p-nombre">¿Cómo te llamamos?</label>
+    <input id="p-nombre" required maxlength="40" autocomplete="off">
+    <label for="p-pron">Tus pronombres (opcional)</label>
+    <select id="p-pron"><option value="">Prefiero no decirlo</option><option>Ella</option><option>Él</option><option>Elle</option><option>Cualquiera</option></select>
+    <label for="p-etq">Nombre en la etiqueta del paquete</label>
+    <input id="p-etq" required maxlength="22" autocomplete="off">
+    <label for="p-ent">Entrega</label>
+    <select id="p-ent"><option>En un punto de recogida</option><option>En mi casa</option></select>
+    <p class="nota">Es un pedido de prueba: no pedimos dirección ni datos de pago.</p>
+    <button class="btn todo">Hacer pedido de prueba</button>
+  </form>
+  <div id="listo" hidden></div>
+</dialog>
+
+<div id="aviso" role="status"></div>
+
+<script src="datos.js"></script>
+<script src="arte.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
